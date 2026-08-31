@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+    <!-- Model-download domain gets a pinned certificate. Replace with your
+         actual host and pin before shipping. -->
+    <domain-config>
+        <domain includeSubdomains="true">models.plos.samyak.dev</domain>
+        <pin-set expiration="2027-12-31">
+            <pin digest="SHA-256">REPLACE_ME_WITH_YOUR_PIN_BASE64=</pin>
+        </pin-set>
+    </domain-config>
+</network-security-config>

@@ -1,0 +1,15 @@
+name: domain_calendar
+description: Domain layer for the domain_calendar feature.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  core_kernel:
+    path: ../core_kernel
+  core_contracts:
+    path: ../core_contracts
+  core_events:
+    path: ../core_events

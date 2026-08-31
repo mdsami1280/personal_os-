@@ -1,0 +1,12 @@
+name: core_contracts
+description: Public interfaces and value types for every domain service.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  core_kernel:
+    path: ../core_kernel
+  meta: ^1.11.0

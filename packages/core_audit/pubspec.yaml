@@ -1,0 +1,14 @@
+name: core_audit
+description: Audit-log helpers. Redactors, chaining HMAC verifier.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  core_kernel:
+    path: ../core_kernel
+  core_contracts:
+    path: ../core_contracts
+  crypto: ^3.0.3

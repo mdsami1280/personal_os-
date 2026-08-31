@@ -1,0 +1,45 @@
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+pubspec.lock
+**/generated_plugin_registrant.*
+**/GeneratedPluginRegistrant.*
+
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Flutter
+apps/*/ios/
+apps/*/macos/
+apps/*/linux/
+apps/*/windows/
+apps/*/web/
+
+# Android build artefacts
+apps/*/android/.gradle/
+apps/*/android/gradlew
+apps/*/android/gradlew.bat
+apps/*/android/gradle/
+apps/*/android/local.properties
+apps/*/android/key.properties
+apps/*/android/app/release/
+apps/*/android/app/debug/
+apps/*/android/app/**/*.jks
+
+# Melos
+.melos_tool/
+pubspec_overrides.yaml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model files (downloaded post-install, never committed)
+models/
+*.gguf
+*.onnx

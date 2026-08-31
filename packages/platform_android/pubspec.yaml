@@ -1,0 +1,19 @@
+name: platform_android
+description: Android platform channels — Keystore, biometric, notification listener, vault cipher, intents.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  core_kernel:
+    path: ../core_kernel
+  core_contracts:
+    path: ../core_contracts
+  data_sqlcipher:
+    path: ../data_sqlcipher
+  rxdart: ^0.28.0

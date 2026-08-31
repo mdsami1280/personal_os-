@@ -1,0 +1,24 @@
+name: data_sqlcipher
+description: SQLCipher-backed DAOs and migrations for every domain.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  core_kernel:
+    path: ../core_kernel
+  core_contracts:
+    path: ../core_contracts
+  core_events:
+    path: ../core_events
+  sqflite_sqlcipher: ^3.1.0+1
+  sqflite_common: ^2.5.0
+  path: ^1.9.0
+  path_provider: ^2.1.2
+  meta: ^1.11.0
+  rxdart: ^0.28.0
+
+dev_dependencies:
+  test: ^1.25.0

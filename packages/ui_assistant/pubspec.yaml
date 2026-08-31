@@ -1,0 +1,22 @@
+name: ui_assistant
+description: Command bar and confirmation gate for the assistant.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.5.1
+  intl: ^0.19.0
+  core_kernel:
+    path: ../core_kernel
+  core_contracts:
+    path: ../core_contracts
+  ai_orchestration:
+    path: ../ai_orchestration
+  plos_providers:
+    path: ../plos_providers

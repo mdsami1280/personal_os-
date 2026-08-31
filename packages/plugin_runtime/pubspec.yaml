@@ -1,0 +1,15 @@
+name: plugin_runtime
+description: Plugin registry, manifests, and capability gate.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  core_kernel:
+    path: ../core_kernel
+  core_contracts:
+    path: ../core_contracts
+  ai_orchestration:
+    path: ../ai_orchestration

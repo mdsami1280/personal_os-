@@ -1,0 +1,21 @@
+name: plos_providers
+description: Riverpod provider tokens shared between UI packages and the app.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.5.1
+  core_kernel:
+    path: ../core_kernel
+  core_contracts:
+    path: ../core_contracts
+  core_events:
+    path: ../core_events
+  ai_orchestration:
+    path: ../ai_orchestration
