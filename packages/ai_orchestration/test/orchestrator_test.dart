@@ -8,8 +8,10 @@ void main() {
     late Orchestrator orch;
     late _RecordingMemory memory;
     late ToolRegistry tools;
+    late bool taskHandlerCalled;
 
     setUp(() {
+      taskHandlerCalled = false;
       final llm = _FakeSmallLlm();
       final router = _SingleTierRouter(llm);
       memory = _RecordingMemory();
@@ -19,17 +21,41 @@ void main() {
         id: 'tasks.create',
         description: 'Create a task.',
         inputKeys: const ['title'],
-        sideEffects: SideEffects.compose,
-        handler: (input) async =>
-            Success<Map<String, Object?>>({'task_id': 'x', 'title': input['title'] as String? ?? ''}),
+        sideEffects: SideEffects.execute,
+        handler: (input) async {
+          taskHandlerCalled = true;
+          return Success<Map<String, Object?>>({
+            'task_id': 'x',
+            'title': input['title'] as String? ?? '',
+          });
+        },
       ));
       orch = Orchestrator(router: router, memory: memory, tools: tools);
     });
 
-    test('remind creates a task', () async {
+    test('execute tools are blocked when no confirmation callback is supplied', () async {
       final turn = await orch.run('remind me to renew my Aadhaar');
+      expect(turn.outcome, isA<PendingUser<Object?>>());
+      expect(taskHandlerCalled, isFalse);
+    });
+
+    test('approved execute tool runs', () async {
+      final turn = await orch.run(
+        'remind me to renew my Aadhaar',
+        onNeedsConfirmation: (_) async => true,
+      );
       expect(turn.envelope?.intent, KnownIntents.createTask);
       expect(turn.outcome, isA<Success<Object?>>());
+      expect(taskHandlerCalled, isTrue);
+    });
+
+    test('declined execute tool does not run', () async {
+      final turn = await orch.run(
+        'remind me to renew my Aadhaar',
+        onNeedsConfirmation: (_) async => false,
+      );
+      expect(turn.outcome, isA<PendingUser<Object?>>());
+      expect(taskHandlerCalled, isFalse);
     });
 
     test('unknown low-confidence goes to PendingUser', () async {
