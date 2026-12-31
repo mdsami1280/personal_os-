@@ -27,12 +27,12 @@ void registerCoreTools(ToolRegistry registry, GetIt gi) {
     },
   ));
 
-  // Task creation — compose (user reviews the resulting task).
+  // Task creation — execute (writes a new task after explicit approval).
   registry.register(Tool(
     id: 'tasks.create',
     description: 'Create a task the user has asked about.',
     inputKeys: const ['title', 'due_at', 'priority'],
-    sideEffects: SideEffects.compose,
+    sideEffects: SideEffects.execute,
     handler: (input) async {
       final title = (input['title'] as String?)?.trim();
       if (title == null || title.isEmpty) {
@@ -212,12 +212,12 @@ void registerCoreTools(ToolRegistry registry, GetIt gi) {
     },
   ));
 
-  // Expense record — compose.
+  // Expense record — execute (persists a financial record after approval).
   registry.register(Tool(
     id: 'expenses.record',
     description: 'Record a user-entered expense.',
     inputKeys: const ['amount_paise', 'merchant', 'category'],
-    sideEffects: SideEffects.compose,
+    sideEffects: SideEffects.execute,
     handler: (input) async {
       final amount = input['amount_paise'] as int?;
       if (amount == null || amount <= 0) {
@@ -256,12 +256,12 @@ void registerCoreTools(ToolRegistry registry, GetIt gi) {
     },
   ));
 
-  // Travel plan — compose (creates a shortlist scaffold).
+  // Travel plan — execute (persists a trip shell after approval).
   registry.register(Tool(
     id: 'travel.plan',
     description: 'Create a trip shell for a destination.',
     inputKeys: const ['destination_query'],
-    sideEffects: SideEffects.compose,
+    sideEffects: SideEffects.execute,
     handler: (input) async {
       final dest = (input['destination_query'] as String?)?.trim();
       if (dest == null || dest.isEmpty) {
