@@ -128,7 +128,10 @@ class Orchestrator {
       return turn;
     }
 
-    // 6. Execute with confirmation gate.
+    // 6. Execute with a fail-closed confirmation gate and explicit step
+    // output hand-off. A missing UI confirmation callback must never be
+    // interpreted as approval.
+    final priorOutputs = <String, Object?>{};
     for (final step in steps) {
       final tool = _tools.byId(step.toolId);
       if (tool == null) {
@@ -139,8 +142,34 @@ class Orchestrator {
         turn.outcome = step.result;
         break;
       }
-      if (tool.sideEffects == SideEffects.execute && onNeedsConfirmation != null) {
-        final approved = await onNeedsConfirmation(step);
+
+      // Each step receives its own declared inputs plus successful outputs
+      // from earlier steps (e.g. resolved contact_id and drafted message body).
+      final effectiveInput = <String, Object?>{
+        ...step.input,
+        ...priorOutputs,
+      };
+
+      if (tool.sideEffects == SideEffects.execute) {
+        if (onNeedsConfirmation == null) {
+          step.result = PendingUser(
+            ConfirmAsk(
+              prompt: 'Approval is required before this action can run.',
+              payload: {
+                'tool_id': step.toolId,
+                'input': effectiveInput,
+              },
+            ),
+          );
+          turn.outcome = step.result;
+          break;
+        }
+
+        final approvalStep = PlannedStep(
+          toolId: step.toolId,
+          input: effectiveInput,
+        );
+        final approved = await onNeedsConfirmation(approvalStep);
         if (!approved) {
           step.result = PendingUser(
             const ConfirmAsk(prompt: 'You cancelled this step.', payload: {}),
@@ -149,11 +178,15 @@ class Orchestrator {
           break;
         }
       }
-      final res = await _tools.invoke(step.toolId, step.input);
+
+      final res = await _tools.invoke(step.toolId, effectiveInput);
       step.result = res;
       if (!res.isSuccess) {
         turn.outcome = res;
         break;
+      }
+      if (res is Success<Map<String, Object?>>) {
+        priorOutputs.addAll(res.data);
       }
     }
 
